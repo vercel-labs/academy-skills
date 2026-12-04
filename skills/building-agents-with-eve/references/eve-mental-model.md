@@ -6,7 +6,7 @@ This is the structural argument the course is built on. Hold onto it — when a 
 
 ## The project layout
 
-A scaffolded course project (`npx eve@0.84 init spoke-and-mirror --channel-web-nextjs`) gives you the agent skeleton plus the dashboard. By the end of the course, the dispatcher's `agent/` tree looks like this:
+A scaffolded course project (`npx eve@1.9 init spoke-and-mirror --channel-web-nextjs`) gives you the agent skeleton plus the dashboard. By the end of the course, the dispatcher's `agent/` tree looks like this:
 
 ```
 agent/
@@ -42,7 +42,7 @@ The student's generated tree is the source of truth for the scaffold. `eve info`
 ## Filename conventions
 
 - **Tool filenames are snake_case** and become the tool name verbatim: `lookup_service.ts` → `lookup_service`. The model sees that name. Make it read like an action.
-- **Relative imports use the `.js` extension** even though the source is `.ts` (the project is `module: NodeNext`, Node 24). So a tool imports `../lib/shop.js`, not `../lib/shop`. A missing `.js` is one of the most common early errors.
+- **Relative imports use the `.js` extension** even though the source is `.ts` (the project is `module: NodeNext`, Node 26). So a tool imports `../lib/shop.js`, not `../lib/shop`. A missing `.js` is one of the most common early errors.
 
 ## Why this matters: the build-vs-deploy spine
 
@@ -83,4 +83,4 @@ Anything that must outlive the session, be shared across users, or be queried in
 
 ## Verify against the installed version
 
-eve moves fast; this course pins `eve@0.84` so every student follows one reproducible path, even when npm's `latest` tag has moved on. Check the student's installed `node_modules/eve/docs/` first and call out version drift explicitly instead of silently substituting a newer API.
+eve moves fast; this course pins `eve@1.9` so every student follows one reproducible path, even when npm's `latest` tag has moved on. Check the student's installed `node_modules/eve/docs/` first and call out version drift explicitly instead of silently substituting a newer API.

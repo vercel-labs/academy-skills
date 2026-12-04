@@ -20,7 +20,7 @@ curl -X POST http://127.0.0.1:2000/eve/v1/session \
   -d '{"message":"what does a basic tune-up cost?"}'
 ```
 
-eve responds right away with HTTP `202` and `{"ok":true,"sessionId":"wrun_01...","deliveryId":"delivery_01..."}`. That's a handoff while the durable turn runs in the background; it is not the assistant's answer.
+eve responds right away with HTTP `202` and `{"ok":true,"sessionId":"session_01...","deliveryId":"5f3c2a9e-..."}`. That's a handoff while the durable turn runs in the background; it is not the assistant's answer.
 
 Stream it (`-N` disables curl buffering):
 
@@ -34,7 +34,7 @@ The stream is newline-delimited JSON. Each line is either a **commit**, `{"at": 
 curl -sN http://127.0.0.1:2000/eve/v1/session/<sessionId>/stream | jq -r '.facts[]?.type'
 ```
 
-A typical turn shows `delivery.admitted`, `session.started`, `turn.started`, `model.requested`, `call.requested` / `call.started` / `call.settled` for a tool, `content.completed` for the reply, and finally `turn.settled`. An approval shows `interaction.opened` and `turn.paused` instead of `turn.settled`. Once the stream shows `turn.settled`, send a follow-up to the same session ID:
+A typical turn shows `session.started`, `delivery.admitted`, `turn.started`, `delivery.consumed`, `model.requested`, `call.requested` / `call.started` / `call.settled` for a tool, `content.completed` for the reply, and finally `turn.settled`. An approval shows `interaction.opened` and `turn.paused` instead of `turn.settled`. Once the stream shows `turn.settled`, send a follow-up to the same session ID:
 
 ```bash
 curl -X POST http://127.0.0.1:2000/eve/v1/session/<sessionId> \
