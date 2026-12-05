@@ -68,12 +68,12 @@ When you detect the lesson, adapt your response:
 
 ## Curriculum Map
 
-The course is **14 lessons across 5 sections** (3 / 3 / 2 / 3 / 3). It's **scaffold-first**: students do NOT clone a starter. Lesson 1.1 pins the course's eve minor with `npx eve@0.84 init spoke-and-mirror --channel-web-nextjs`. Web is scaffolded up front so the dashboard is already wired by 4.1. Sections 1–3 use the terminal UI (`npm run dev:eve`, or `npx eve dev`), and 4.1 opens the dashboard with `npm run dev`. Two data files arrive via `curl -f --create-dirs` from the `complete` folder of `vercel/academy-starters` on `main`; everything else is written in-lesson.
+The course is **14 lessons across 5 sections** (3 / 3 / 2 / 3 / 3). It's **scaffold-first**: students do NOT clone a starter. Lesson 1.1 pins the course's eve minor with `npx eve@1.9 init spoke-and-mirror --channel-web-nextjs`. Web is scaffolded up front so the dashboard is already wired by 4.1. Sections 1–3 use the terminal UI (`npm run dev:eve`, or `npx eve dev`), and 4.1 opens the dashboard with `npm run dev`. Two data files arrive via `curl -f --create-dirs` from the `complete` folder of `vercel/academy-starters` on `main`; everything else is written in-lesson.
 
 ### Section 1: Your First Agent
 
 **Lesson 1.1 — Scaffold the Dispatcher**
-Run `npx eve@0.84 init spoke-and-mirror --channel-web-nextjs`. If eve finds no model connection, the TUI opens `/login`; the course uses **Vercel Account** (or a pasted AI Gateway key). eve saves the credential in the OS secret store, not a project file. `/login` decides how eve reaches a model; `/model` decides which model. The scaffold starts with `model: "openai/gpt-6-luna-fast"` and `reasoning: "high"`; the student replaces both lines with the course model `anthropic/claude-opus-4.8`, then writes the front-desk advisor persona in `instructions.md`.
+Run `npx eve@1.9 init spoke-and-mirror --channel-web-nextjs`. If eve finds no model connection, the TUI opens `/login`; the course uses **Vercel Account** (or a pasted AI Gateway key). eve saves the credential in the OS secret store, not a project file. `/login` decides how eve reaches a model; `/model` decides which model. The scaffold starts with `model: "openai/gpt-6-luna-fast"` and `reasoning: "high"`; the student replaces both lines with the course model `anthropic/claude-opus-4.8`, then writes the front-desk advisor persona in `instructions.md`.
 
 ```typescript
 // agent/agent.ts
@@ -191,7 +191,7 @@ Example:
 Read their code. Identify the specific issue. Explain what's wrong and why, then show the fix.
 
 Common issues by lesson:
-- **1.1:** The dispatcher can't answer on a fresh scaffold: run `/login` (Vercel Account or an AI Gateway API key), not `/model`. `/login` sets how eve reaches a model; `/model` only picks which one. The credential lives in the OS secret store and takes effect on the next message, with no restart. Also: wrong Node version (needs 24), or a model string typo (it's `anthropic/claude-opus-4.8`).
+- **1.1:** The dispatcher can't answer on a fresh scaffold: run `/login` (Vercel Account or an AI Gateway API key), not `/model`. `/login` sets how eve reaches a model; `/model` only picks which one. The credential lives in the OS secret store and takes effect on the next message, with no restart. Also: wrong Node version (needs 24 or newer; the scaffold pins 26), or a model string typo (it's `anthropic/claude-opus-4.8`).
 - **1.2:** Zod 3 installed instead of **Zod 4** (eve's `inputSchema` needs `StandardJSONSchemaV1`); a relative import missing the `.js` extension (`../lib/shop.js`); or the `shop.ts` curl failed — `agent/lib/` didn't exist (needs `--create-dirs`) or the URL 404'd and wrote `404: Not Found` into the file (needs `-f`, and the working ref is `main`, not a `v1` tag).
 - **1.3:** Reading the NDJSON stream as one JSON blob instead of line-by-line; copying an incomplete `sessionId`; posting a follow-up before `turn.settled`; or a `409 session_not_ready` right after the first `POST` (expected; wait a second and resend).
 - **2.2:** Calling `defineState` inside a tool instead of at module scope; adding unnecessary async assumptions—current `get()` and `update()` are synchronous.
@@ -260,10 +260,10 @@ Response streams back over the same channel
 
 | Component | Purpose |
 |-----------|---------|
-| [eve](https://eve.dev/docs) (`eve@0.84`) | Filesystem-first durable agent framework; the course pins this minor |
+| [eve](https://eve.dev/docs) (`eve@1.9`) | Filesystem-first durable agent framework; the course pins this minor |
 | [AI SDK](https://ai-sdk.dev) (`ai@7`) | Installed by the scaffold; eve owns the model loop, so course code never imports it directly |
 | [Zod 4](https://zod.dev) | Tool `inputSchema` (Zod 3 fails — needs `StandardJSONSchemaV1`) |
-| Node.js 24 | Runtime; `module: NodeNext`, `.js` extensions on relative imports |
+| Node.js 24+ (the scaffold pins `26.x`) | Runtime; `module: NodeNext`, `.js` extensions on relative imports |
 | [Next.js 16 + React 19](https://nextjs.org) | Web dashboard (`withEve` from `eve/next`, `useEveAgent` from `eve/react`) |
 | [Vercel Connect](https://vercel.com/docs/connect) | Slack channel (`connectSlackCredentials` from `@vercel/connect/eve`) |
 | [AI Gateway](https://vercel.com/ai-gateway) | Model routing (gateway ids like `anthropic/claude-opus-4.8`) |
@@ -434,7 +434,7 @@ Follow these directives. Quiz answers are included so you can evaluate the stude
 
 Don't fetch full lessons when a search chunk answers the question.
 
-> **eve moves fast.** This course pins `eve@0.84`, while npm's `latest` tag may point at a newer release (a 1.0 release candidate at the time of writing). Check the student's installed version in `package.json` and `node_modules/eve/docs/`, tell the student when their project differs from the course, and do not silently rewrite the course around a newer `latest` release. For anything newer than the installed version, use the live docs at https://eve.dev/docs (the 1.0 upgrade guide is at https://eve.dev/docs/guides/upgrade).
+> **eve moves fast.** This course pins `eve@1.9`, while npm's `latest` tag may point at a newer release. Check the student's installed version in `package.json` and `node_modules/eve/docs/`, tell the student when their project differs from the course, and do not silently rewrite the course around a newer `latest` release. For anything newer than the installed version, use the live docs at https://eve.dev/docs (the 1.0 upgrade guide is at https://eve.dev/docs/guides/upgrade).
 
 ## Reference Docs
 

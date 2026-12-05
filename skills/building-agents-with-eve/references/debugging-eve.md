@@ -5,7 +5,7 @@ A lesson-by-lesson troubleshooting guide. Each entry is a symptom → cause → 
 ## Section 1 — Your First Agent
 
 **The pinned scaffold fails or the TUI won't start.**
-Run `npx eve@0.84 init spoke-and-mirror --channel-web-nextjs`. Check Node.js 24 with `node -v`, then use `npm run dev:eve` (or `npx eve dev`) for the TUI.
+Run `npx eve@1.9 init spoke-and-mirror --channel-web-nextjs`. Check Node.js 24 or newer with `node -v` (the scaffold pins `engines.node` to `26.x`), then use `npm run dev:eve` (or `npx eve dev`) for the TUI.
 
 **The dispatcher can't answer at all (1.1).**
 Cause: no model connection. Fix: run `/login` in the TUI and pick **Vercel Account** (or paste an AI Gateway API key). `/model` only chooses which model; `/login` decides how eve reaches it. The credential is saved in the OS secret store, not a project file, and takes effect on the next message. An `AI_GATEWAY_API_KEY` in the shell also works.
